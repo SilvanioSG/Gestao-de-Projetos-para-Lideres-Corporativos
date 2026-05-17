@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Guia de Gestão de Projetos — Silvanio Gois</title>
+  
+  <!-- Meta tags para LinkedIn / Open Graph -->
+  <meta property="og:title" content="Guia de Gestão de Projetos para Líderes | Silvanio Gois" />
+  <meta property="og:description" content="Material prático sobre escopo, tempo, custos, riscos e análise financeira. Ideal para gestores que querem entregar resultados sem enrolação." />
+  <meta property="og:image" content="https://www.silvaniogois.com.br/assets/capa-guia-gestao-projetos.jpg" />
+  <meta property="og:url" content="https://www.silvaniogois.com.br/guia-gestao-projetos" />
+  <meta property="og:type" content="article" />
+  <meta name="linkedin:card" content="summary_large_image" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (ícones profissionais) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  
+  <style>
+    :root {
+      --brand: rgb(39, 98, 141);
+      --brand-dark: rgb(27, 68, 100);
+      --brand-light: rgb(70, 130, 180);
+      --brand-pale: rgba(39, 98, 141, 0.08);
+      --brand-mid: rgba(39, 98, 141, 0.18);
+      --gold: rgb(195, 152, 73);
+      --gold-light: rgb(230, 190, 110);
+      --text: #1a1a2e;
+      --text-soft: #3a3a5c;
+      --text-muted: #666;
+      --bg: #f7f8fc;
+      --white: #ffffff;
+      --border: rgba(39, 98, 141, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 640px) {
+      body { line-height: 1.6; font-size: 15px; }
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 55%, var(--brand-light) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 600px 400px at 80% 50%, rgba(255,255,255,0.06), transparent),
+                  url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .header-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.4);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .header-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.95);
+      text-align: center;
+    }
+    .header-bio {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      margin-top: 4px;
+    }
+    .header-bio a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+    .header-bio a:hover { text-decoration: underline; }
+    .header-contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      text-decoration: none;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .header-contact a:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+    .header-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .header-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.8);
+      font-style: italic;
+      max-width: 560px;
+    }
+    .header-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 18px 0;
+    }
+    .credibility-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0 0;
+    }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .header-inner { grid-template-columns: 1fr; text-align: center; padding: 36px 24px; gap: 24px; }
+      .header-divider { margin: 18px auto; }
+      .header-photo-wrap { margin: 0 auto; }
+      .credibility-badges { justify-content: center; }
+    }
+
+    /* NAV */
+    nav {
+      background: var(--brand-dark);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      gap: 4px;
+    }
+    nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 14px 14px;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+    }
+    nav a:hover { color: white; border-bottom-color: var(--gold); }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0 16px; }
+      nav a { padding: 12px 10px; font-size: 0.7rem; }
+    }
+
+    /* LAYOUT */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 50px;
+      align-items: start;
+    }
+    main { min-width: 0; padding-top: 50px; }
+    aside { padding-top: 50px; position: sticky; top: 55px; }
+    @media (max-width: 900px) {
+      .page-wrap { grid-template-columns: 1fr; padding: 0 20px 50px; }
+      aside { display: none; }
+    }
+
+    /* TIPOGRAFIA */
+    section { margin-bottom: 60px; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 8px;
+    }
+    .section-underline {
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 28px;
+    }
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--brand);
+      margin: 36px 0 12px;
+    }
+    p {
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+    @media (max-width: 640px) {
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.25rem; }
+      p { font-size: 0.95rem; }
+    }
+
+    /* COMPONENTES */
+    .intro-card {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .intro-card p { color: rgba(255,255,255,0.9); font-size: 1.1rem; font-style: italic; margin: 0; }
+    .def-box {
+      background: var(--brand-pale);
+      border-left: 4px solid var(--brand);
+      border-radius: 0 12px 12px 0;
+      padding: 22px 26px;
+      margin: 24px 0;
+    }
+    .phases-grid, .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .phase-card, .area-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: 0.2s;
+      position: relative;
+    }
+    .phase-card:hover, .area-card:hover { box-shadow: 0 8px 30px rgba(39,98,141,0.15); transform: translateY(-3px); }
+    .phase-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-light));
+      border-radius: 14px 14px 0 0;
+    }
+    .phase-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(39,98,141,0.15);
+      line-height: 1;
+    }
+    .area-card i { font-size: 2rem; color: var(--brand); margin-bottom: 12px; display: inline-block; }
+    .skills-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .skills-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .skills-list li i { color: var(--brand); font-size: 0.7rem; margin-top: 6px; }
+    .checklist { list-style: none; margin: 16px 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(39,98,141,0.08);
+    }
+    .checklist li i { background: var(--brand); color: white; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; flex-shrink: 0; margin-top: 2px; }
+    .quote-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin: 28px 0;
+      position: relative;
+    }
+    .quote-block::before {
+      content: '"';
+      position: absolute;
+      top: -16px;
+      left: 24px;
+      font-family: Georgia, serif;
+      font-size: 4rem;
+      color: var(--gold);
+    }
+    .fin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+    .fin-table th { background: var(--brand); color: white; padding: 12px 16px; text-align: left; }
+    .fin-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+    .fin-table .negative { color: #c0392b; font-weight: 600; }
+    .fin-table .zero { color: var(--brand); font-weight: 700; }
+    .alert {
+      background: rgba(192,57,43,0.06);
+      border-left: 4px solid #c0392b;
+      border-radius: 0 10px 10px 0;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .sidebar-card h3 { font-size: 1rem; margin-bottom: 16px; color: var(--brand-dark); }
+    .toc-list { list-style: none; }
+    .toc-list li { border-bottom: 1px solid rgba(39,98,141,0.1); }
+    .toc-list a {
+      display: block;
+      padding: 8px 0;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .toc-list a:hover { color: var(--brand); padding-left: 6px; }
+    .progress-bar-wrap { margin-top: 8px; }
+    .progress-item { margin-bottom: 14px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .progress-track { height: 6px; background: var(--brand-mid); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-light)); border-radius: 3px; }
+    .tip-box {
+      background: linear-gradient(135deg, rgba(39,98,141,0.08), rgba(39,98,141,0.03));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .cta-box {
+      background: var(--brand-pale);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    .btn-linkedin, .btn-copy, .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .btn-linkedin { background: #0077b5; color: white; }
+    .btn-copy { background: var(--brand); color: white; }
+    .btn-print {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: var(--brand-dark);
+      z-index: 1000;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+    }
+    .btn-linkedin:hover, .btn-copy:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    footer {
+      background: var(--brand-dark);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 28px 40px;
+      font-size: 0.88rem;
+      border-top: 3px solid var(--gold);
+    }
+    footer a { color: var(--gold-light); text-decoration: none; margin: 0 14px; }
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--brand);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      cursor: pointer;
+      z-index: 99;
+      border: none;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .back-to-top:hover { background: var(--brand-dark); transform: translateY(-3px); }
+    @media (max-width: 700px) {
+      .phases-grid, .areas-grid, .skills-list { grid-template-columns: 1fr; }
+      .btn-print { top: auto; bottom: 20px; left: 20px; right: auto; }
+    }
+    @media print {
+      .btn-print, .back-to-top, nav, .cta-box .btn-linkedin, .btn-copy, .header-contact, .credibility-badges { display: none; }
+      body { background: white; }
+      .page-wrap { display: block; padding: 0; }
+      aside { display: block; position: static; }
+      .intro-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="javascript:window.print();" class="btn-print"><i class="fas fa-print"></i> Salvar / Imprimir</a>
+
+<header>
+  <div class="header-inner">
+    <div class="header-photo-wrap">
+      <img src="Gestão_SG.png" alt="Silvanio Gois" class="header-photo" />
+      <div class="header-name">Silvanio Gois</div>
+      <div class="header-bio">
+        <i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/silvanio-gois/" target="_blank">/in/silvaniogois</a> — Gestão de Projetos | Estratégia | Liderança
+      </div>
+      <div class="header-contact">
+        <a href="https://wa.me/5513988301094" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+    <div class="header-text">
+      <div class="header-eyebrow">Guia Prático</div>
+      <h1 class="header-title">Gestão de Projetos<br>para Líderes Corporativos</h1>
+      <div class="header-divider"></div>
+      <p class="header-subtitle">Um guia direto ao ponto sobre como planejar, conduzir e entregar projetos que realmente funcionam — da concepção à análise financeira.</p>
+      <div class="credibility-badges">
+        <span class="badge"><i class="fas fa-book-open"></i> Baseado no PMBOK</span>
+        <span class="badge"><i class="fas fa-chart-line"></i> Foco em resultados práticos</span>
+        <span class="badge"><i class="fas fa-users"></i> Para líderes corporativos</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#o-que-e">O que é um Projeto</a><a href="#gerente">O Gerente</a><a href="#ciclo-de-vida">Ciclo de Vida</a>
+    <a href="#escopo">Escopo</a><a href="#tempo">Tempo</a><a href="#custos">Custos</a><a href="#qualidade">Qualidade</a>
+    <a href="#rh">RH</a><a href="#comunicacao">Comunicação</a><a href="#riscos">Riscos</a><a href="#financeiro">Análise Financeira</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+<main>
+  <!-- Resumo executivo + tempo leitura -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+    <div><i class="fas fa-bullhorn" style="color: var(--brand);"></i> <strong>Resumo executivo:</strong> Em 12 minutos você entende como estruturar escopo, controlar prazos, gerenciar riscos e avaliar financeiramente qualquer projeto.</div>
+    <div><i class="far fa-clock"></i> ⏱️ Tempo de leitura: 12 min</div>
+  </div>
+
+  <div class="intro-card">
+    <p>Gerir projetos não é apenas uma habilidade técnica — é uma mentalidade. Este guia foi pensado para você, líder ou gestor, que precisa navegar pelo cotidiano corporativo com clareza, sem precisar de teoria excessiva. Aqui você encontra o essencial, organizado de forma que faz sentido na prática.</p>
+  </div>
+
+  <section id="o-que-e">
+    <div class="section-label">Fundamento</div>
+    <h2>O que é, afinal, um Projeto?</h2>
+    <div class="section-underline"></div>
+    <p>Antes de qualquer coisa, vale alinhar o conceito. Um projeto não é uma atividade rotineira — é algo novo, com começo, meio e fim definidos, conduzido por pessoas e orientado por um objetivo claro. Se faz parte do dia a dia operacional da empresa, não é projeto; é processo.</p>
+    <div class="def-box"><strong>Definição do PMI (Project Management Institute)</strong><p>Um empreendimento único que deve apresentar um início e um fim claramente definidos e que, conduzido por pessoas, possa atingir seus objetivos respeitando os parâmetros de prazo, custo e qualidade.</p></div>
+    <h3>Os 7 elementos que caracterizam um projeto</h3>
+    <ul class="checklist"><li><i class="fas fa-check"></i> <strong>Empreendimento único:</strong> algo novo que não faz parte da rotina</li><li><i class="fas fa-check"></i> <strong>Sequência lógica:</strong> ações seguem uma ordem</li><li><i class="fas fa-check"></i> <strong>Início e fim definidos:</strong> ciclo de vida com limites claros</li><li><i class="fas fa-check"></i> <strong>Objetivo claro:</strong> sem isso, a equipe não tem direção</li><li><i class="fas fa-check"></i> <strong>Conduzido por pessoas:</strong> máquinas executam, pessoas decidem</li><li><i class="fas fa-check"></i> <strong>Parâmetros estabelecidos:</strong> custo, prazo, recursos definidos</li><li><i class="fas fa-check"></i> <strong>Alcance organizacional:</strong> projetos impactam poucos ou muitos</li></ul>
+    <div class="quote-block"><blockquote>Um projeto bem definido já é meio projeto resolvido. O esforço de clarear o objetivo no início economiza tempo, dinheiro e desgaste.</blockquote><cite>— Princípio prático da gestão de projetos</cite></div>
+  </section>
+
+  <section id="gerente">
+    <div class="section-label">Liderança</div>
+    <h2>O Gerente de Projetos</h2>
+    <div class="section-underline"></div>
+    <p>O gerente de projetos é o eixo central — integra, coordena, negocia, motiva e responde pelos resultados. Não é necessariamente quem mais sabe tecnicamente, mas quem mantém o todo coeso.</p>
+    <div class="highlight-row" style="display: grid; grid-template-columns: repeat(3,1fr); gap:18px; margin:24px 0;"><div class="area-card"><i class="fas fa-chart-simple"></i><div class="hi-num" style="font-size:2rem; font-weight:700;">6</div><p>funções centrais</p></div><div class="area-card"><i class="fas fa-lightbulb"></i><div class="hi-num" style="font-size:2rem;">7</div><p>habilidades fundamentais</p></div><div class="area-card"><i class="fas fa-users"></i><div class="hi-num" style="font-size:2rem;">4</div><p>grupos que coordena</p></div></div>
+    <h3>As 6 funções centrais</h3>
+    <ul class="checklist"><li><i class="fas fa-check"></i> Centro de toda atividade do projeto</li><li><i class="fas fa-check"></i> Elo entre stakeholders</li><li><i class="fas fa-check"></i> Regulador do progresso, qualidade e custo</li><li><i class="fas fa-check"></i> Líder e motivador</li><li><i class="fas fa-check"></i> Comunicador e negociador</li><li><i class="fas fa-check"></i> Controlador das finanças e recursos</li></ul>
+    <h3>Habilidades que fazem a diferença</h3>
+    <ul class="skills-list"><li><i class="fas fa-brain"></i> Pensamento crítico</li><li><i class="fas fa-exchange-alt"></i> Gestão de mudanças</li><li><i class="fas fa-handshake"></i> Solução de conflitos</li><li><i class="fas fa-chart-line"></i> Negociação</li><li><i class="fas fa-eye"></i> Percepção e intuição</li><li><i class="fas fa-users"></i> Colaboração</li></ul>
+    <div class="alert"><strong>Atenção, gestor:</strong><p>Um erro comum é deixar o gerente se seduzir pelo poder temporário. O projeto existe para entregar resultado, não para criar hierarquias artificiais.</p></div>
+  </section>
+
+  <section id="ciclo-de-vida">
+    <div class="section-label">Estrutura</div>
+    <h2>O Ciclo de Vida do Projeto</h2>
+    <div class="section-underline"></div>
+    <p>Todo projeto passa por fases. O maior consumo de recursos acontece na fase de execução. A fase de conceituação exige pouco investimento, mas é onde as decisões mais importantes são tomadas.</p>
+    <div class="phases-grid"><div class="phase-card"><div class="phase-num">01</div><h4>Conceituação</h4><p>Define objetivo, viabilidade, estima recursos.</p></div><div class="phase-card"><div class="phase-num">02</div><h4>Planejamento</h4><p>Cronograma, custos, responsabilidades.</p></div><div class="phase-card"><div class="phase-num">03</div><h4>Implementação</h4><p>Projeto sai do papel. Maior esforço.</p></div><div class="phase-card"><div class="phase-num">04</div><h4>Conclusão</h4><p>Entrega, encerramento, prestação de contas.</p></div></div>
+    <div class="def-box"><strong>Monitoramento e Controle</strong><p>Atividade paralela e contínua que verifica se o projeto está no rumo certo.</p></div>
+  </section>
+
+  <section id="escopo"><div class="section-label">Gerência de Escopo</div><h2>Definindo o que Entra e o que Não Entra</h2><div class="section-underline"></div><p>Escopo é a soma de tudo que precisa ser feito — e igualmente importante é o que <em>não</em> fará parte. Fronteiras claras evitam o "scope creep".</p><div class="quote-block"><blockquote>Um objetivo como "terminar uma casa" é ambíguo. Melhor: "terminar a casa em 31 de maio, conforme especificações e orçamento de R$ 200 mil."</blockquote><cite>— Clements e Gido</cite></div></section>
+
+  <section id="tempo"><div class="section-label">Gerência de Tempo</div><h2>Cronograma: o Espelho do Projeto</h2><div class="section-underline"></div><p>Tempo é um dos recursos mais finitos. Perder um prazo compromete contratos. O cronograma precisa ser realista, considerar dependências e ser atualizado.</p><div class="def-box"><strong>Dica prática</strong><p>A melhor estimativa vem de quem vai executar. Nunca estime prazos sozinho — consulte sua equipe.</p></div></section>
+
+  <section id="custos"><div class="section-label">Gerência de Custos</div><h2>Controlando o Dinheiro do Projeto</h2><div class="section-underline"></div><p>Gerenciar custos é garantir que cada real investido esteja a serviço do objetivo. Ação corretiva rápida é essencial.</p><div class="quote-block"><blockquote>Administrar sem planejamento é viajar sem destino. Você pode até chegar a um lugar interessante, mas os custos seriam menores com planejamento.</blockquote></div></section>
+
+  <section id="qualidade"><div class="section-label">Gerência de Qualidade</div><h2>Qualidade não é Sorte — é Processo</h2><div class="section-underline"></div><p>Qualidade é a adequação ao que o cliente espera. Erro comum: tratar qualidade como avaliação posterior, em vez de controle contínuo.</p><div class="phases-grid"><div class="phase-card"><h4><i class="fas fa-chart-simple"></i> Planejar</h4><p>Identificar padrões e como atendê-los.</p></div><div class="phase-card"><h4><i class="fas fa-clipboard-list"></i> Garantir</h4><p>Avaliar continuamente a execução.</p></div><div class="phase-card"><h4><i class="fas fa-check-double"></i> Controlar</h4><p>Monitorar resultados e eliminar causas de desvios.</p></div></div></section>
+
+  <section id="rh"><div class="section-label">Gerência de RH</div><h2>Pessoas: o Fator que Tudo Determina</h2><div class="section-underline"></div><div class="areas-grid" style="grid-template-columns: repeat(2,1fr);"><div class="area-card"><i class="fas fa-user-tie"></i><h4>Gerência</h4><p>Decisões e controle</p></div><div class="area-card"><i class="fas fa-cogs"></i><h4>Executores</h4><p>Coração operacional</p></div><div class="area-card"><i class="fas fa-chalkboard-user"></i><h4>Assessores</h4><p>Especialistas consultivos</p></div><div class="area-card"><i class="fas fa-boxes"></i><h4>Apoio</h4><p>Logística e infra</p></div></div></section>
+
+  <section id="comunicacao"><div class="section-label">Gerência de Comunicação</div><h2>Comunicação: onde os Projetos Ganham ou Perdem</h2><div class="section-underline"></div><p>A maioria das falhas em projetos tem origem em falhas de comunicação. Ela precisa ser planejada e monitorada.</p><div class="def-box"><strong>Plano de comunicação entrega:</strong><p>Padronização, fluxo livre, feedback, integração, relatórios periódicos, redução de tensão.</p></div></section>
+
+  <section id="riscos"><div class="section-label">Gerência de Riscos</div><h2>Riscos: Gerenciar é Antecipar</h2><div class="section-underline"></div><p>Risco é a probabilidade de algo sair do planejado. Gerenciar riscos não é paranoia — é inteligência estratégica.</p><div class="quote-block"><blockquote>Se você não atacar ativamente os riscos, eles vão atacá-lo.</blockquote></div><h3>4 tipos de resposta</h3><div class="phases-grid"><div class="phase-card"><h4>🛡️ Prevenção</h4><p>Eliminar a ameaça antes de acontecer</p></div><div class="phase-card"><h4>⚖️ Mitigação</h4><p>Reduzir probabilidade ou impacto</p></div><div class="phase-card"><h4>📋 Contingência</h4><p>Plano de resposta pronto</p></div><div class="phase-card"><h4>🔄 Monitoramento</h4><p>Revisitar riscos continuamente</p></div></div></section>
+
+  <section id="financeiro"><div class="section-label">Análise Financeira</div><h2>Avaliando se Vale a Pena Investir</h2><div class="section-underline"></div><p>Três ferramentas: Payback, VPL e TIR. TMA é a taxa mínima de atratividade.</p><table class="fin-table"><thead><tr><th>Mês</th><th>Fluxo</th><th>Saldo</th></tr></thead><tbody><tr><td>0</td><td class="negative">(R$ 50.000)</td><td class="negative">(R$ 50.000)</td></tr><tr><td>1–9</td><td>R$ 5.000/mês</td><td class="negative">negativo</td></tr><tr><td>10</td><td>R$ 5.000</td><td class="zero">R$ 0 — Payback!</td></tr></tbody></table><div class="def-box"><strong>VPL e TIR</strong><p>Com TMA de 5% ao mês, VPL = -R$ 5.683,74 e TIR = 2,92% (inviável). Se TMA fosse 2%, seria aceito. TMA define o filtro.</p></div><div class="alert"><strong>Importante:</strong><p>Payback Descontado, VPL e TIR usam a mesma base. Use as três como confirmação.</p></div></section>
+
+  <!-- CTA de engajamento LinkedIn -->
+  <div class="cta-box">
+    <i class="fas fa-comment-dots" style="font-size: 2rem; color: var(--brand); margin-bottom: 12px; display: inline-block;"></i>
+    <h3 style="margin: 0 0 8px;">Este guia foi útil para você?</h3>
+    <p style="margin-bottom: 20px;">Compartilhe com sua rede ou marque um colega gestor que precisa desses insights.</p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.silvaniogois.com.br/guia-gestao-projetos" target="_blank" class="btn-linkedin"><i class="fab fa-linkedin"></i> Compartilhar no LinkedIn</a>
+      <a href="#" id="copyLinkBtn" class="btn-copy"><i class="fas fa-link"></i> Copiar link</a>
+    </div>
+    <p style="font-size: 0.8rem; margin-top: 20px; color: var(--text-muted);">👉 Qual das áreas de gerência você considera mais desafiadora? Deixe nos comentários do post.</p>
+  </div>
+</main>
+
+<aside>
+  <div class="sidebar-card"><h3><i class="fas fa-list-ul"></i> Índice do Guia</h3><ul class="toc-list"><li><a href="#o-que-e">O que é um Projeto</a></li><li><a href="#gerente">O Gerente</a></li><li><a href="#ciclo-de-vida">Ciclo de Vida</a></li><li><a href="#escopo">Escopo</a></li><li><a href="#tempo">Tempo</a></li><li><a href="#custos">Custos</a></li><li><a href="#qualidade">Qualidade</a></li><li><a href="#rh">RH</a></li><li><a href="#comunicacao">Comunicação</a></li><li><a href="#riscos">Riscos</a></li><li><a href="#financeiro">Análise Financeira</a></li></ul></div>
+  <div class="sidebar-card"><h3><i class="fas fa-chart-pie"></i> Áreas de Gerência</h3><div class="progress-bar-wrap"><div class="progress-item"><div class="progress-label"><span>Escopo</span><span>90%</span></div><div class="progress-track"><div class="progress-fill" style="width:90%"></div></div></div><div class="progress-item"><div class="progress-label"><span>Tempo</span><span>85%</span></div><div class="progress-track"><div class="progress-fill" style="width:85%"></div></div></div><div class="progress-item"><div class="progress-label"><span>Custos</span><span>88%</span></div><div class="progress-track"><div class="progress-fill" style="width:88%"></div></div></div><div class="progress-item"><div class="progress-label"><span>Qualidade</span><span>72%</span></div><div class="progress-track"><div class="progress-fill" style="width:72%"></div></div></div><div class="progress-item"><div class="progress-label"><span>RH</span><span>80%</span></div><div class="progress-track"><div class="progress-fill" style="width:80%"></div></div></div><div class="progress-item"><div class="progress-label"><span>Comunicação</span><span>95%</span></div><div class="progress-track"><div class="progress-fill" style="width:95%"></div></div></div><div class="progress-item"><div class="progress-label"><span>Riscos</span><span>82%</span></div><div class="progress-track"><div class="progress-fill" style="width:82%"></div></div></div></div><p style="font-size:0.75rem; margin-top:12px;">Impacto no sucesso do projeto</p></div>
+  <div class="tip-box"><div class="tip-label"><i class="fas fa-lightbulb"></i> Reflexão</div><p>"É genial festejar o sucesso, mas é mais importante aprender com as lições do fracasso." — Bill Gates</p></div>
+</aside>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://www.silvaniogois.com.br/" target="_blank"><i class="fas fa-globe"></i> Site</a>
+    <a href="https://wa.me/5513988301094" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="https://www.linkedin.com/in/silvanio-gois/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+  </div>
+  <div>© 2026 Silvanio Gois — Todos os direitos reservados</div>
+  <div style="font-size: 0.7rem; margin-top: 8px;">Última atualização: Maio/2026</div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) backBtn.classList.add('show');
+    else backBtn.classList.remove('show');
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  
+  document.getElementById('copyLinkBtn')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    navigator.clipboard.writeText(window.location.href);
+    alert('Link copiado! Compartilhe com sua equipe.');
+  });
+</script>
+</body>
+</html>
